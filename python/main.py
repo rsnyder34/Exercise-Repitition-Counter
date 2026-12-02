@@ -14,15 +14,15 @@ from parse import parse_mpu6050
 
 PORT = "COM4" 
 BAUDRATE = 9600
-USER_WEIGHT_KG = 77.0 
+USER_WEIGHT_KG = 65.0 
 
 EXERCISE_PROFILES = {
-    "Bicep Curls (Standard)": {"window": 150, "amplitude": 3.0, "type": "Rep", "met": 3.0},
-    "Squats (Slow/Heavy)": {"window": 250, "amplitude": 2.0, "type": "Rep", "met": 6.0},
-    "Kettlebell Swings (Explosive)": {"window": 100, "amplitude": 6.0, "type": "Rep", "met": 8.0},
-    "Push-ups (Bodyweight)": {"window": 175, "amplitude": 2.5, "type": "Rep", "met": 3.8},
-    "Walking (Waist/Pocket)": {"window": 50, "amplitude": 1.5, "type": "Step", "met": 3.5},
-    "Running (Waist/Pocket)": {"window": 35, "amplitude": 4.0, "type": "Step", "met": 9.8}
+    "Bicep Curls (Standard)": {"window": 90, "amplitude": 1.5, "type": "Rep", "met": 3.0, "cooldown": 0.7},
+    "Squats (Slow/Heavy)": {"window": 120, "amplitude": 1.2, "type": "Rep", "met": 6.0, "cooldown": 0.9},
+    "Kettlebell Swings (Explosive)": {"window": 75, "amplitude": 3.0, "type": "Rep", "met": 8.0, "cooldown": 0.6},
+    "Push-ups (Bodyweight)": {"window": 100, "amplitude": 1.2, "type": "Rep", "met": 3.8, "cooldown": 0.8},
+    "Walking (Waist/Pocket)": {"window": 60, "amplitude": 1.2, "type": "Step", "met": 3.5, "cooldown": 0.35},
+    "Running (Waist/Pocket)": {"window": 50, "amplitude": 2.5, "type": "Step", "met": 9.8, "cooldown": 0.25}
 }
 
 FILE_PATH = "saved_plans.json"
@@ -42,12 +42,12 @@ def load_or_create_plans():
     with open(FILE_PATH, "r") as f:
         return json.load(f)
 
-class MotionTrackerPro(ctk.CTk):
+class ArduinoRepCounter(ctk.CTk):
     def __init__(self):
         super().__init__()
 
-        self.title("Motion Tracker Pro")
-        self.geometry("550x850")
+        self.title("Arduino Exercise Tracker")
+        self.geometry("600x600")
         ctk.set_appearance_mode("dark")
         ctk.set_default_color_theme("green")
 
@@ -69,19 +69,49 @@ class MotionTrackerPro(ctk.CTk):
             with open(self.log_file, mode='w', newline='') as f:
                 csv.writer(f).writerow(["Timestamp", "Mode/Plan", "Exercise", "Type", "Duration (sec)", "Calories Burned", "Session Total Calories"])
 
-        # Tabview Setup
-        self.tabview = ctk.CTkTabview(self, command=self.on_tab_change, width=500, height=800)
-        self.tabview.pack(pady=10, padx=10, expand=True, fill="both")
-        
-        self.tab_tracker = self.tabview.add("Live Tracker")
-        self.tab_builder = self.tabview.add("Plan Builder")
+        # Grid Layout Setup 
+        self.grid_rowconfigure(0, weight=1)
+        self.grid_columnconfigure(1, weight=1)
+
+        # Sidebar
+        self.sidebar_frame = ctk.CTkFrame(self, width=130, corner_radius=0)
+        self.sidebar_frame.grid(row=0, column=0, sticky="nsew")
+        self.sidebar_frame.grid_rowconfigure(3, weight=1)
+
+        self.logo_label = ctk.CTkLabel(self.sidebar_frame, text="Menu", font=("Arial", 16, "bold"))
+        self.logo_label.grid(row=0, column=0, padx=10, pady=(20, 20))
+
+        self.tracker_btn = ctk.CTkButton(self.sidebar_frame, text="Live Tracker", 
+                                         command=lambda: self.select_frame_by_name("tracker"))
+        self.tracker_btn.grid(row=1, column=0, padx=10, pady=5)
+
+        self.builder_btn = ctk.CTkButton(self.sidebar_frame, text="Plan Builder", 
+                                         command=lambda: self.select_frame_by_name("builder"))
+        self.builder_btn.grid(row=2, column=0, padx=10, pady=5)
+
+        # Main Content
+        self.main_container = ctk.CTkFrame(self, corner_radius=0, fg_color="transparent")
+        self.main_container.grid(row=0, column=1, sticky="nsew")
+        self.main_container.grid_rowconfigure(0, weight=1)
+        self.main_container.grid_columnconfigure(0, weight=1)
+
+        # Page Frames
+        self.tab_tracker = ctk.CTkFrame(self.main_container, fg_color="transparent")
+        self.tab_builder = ctk.CTkFrame(self.main_container, fg_color="transparent")
 
         self.setup_tracker_tab()
         self.setup_builder_tab()
 
+        # Initialize Default View
+        self.select_frame_by_name("tracker")
+
         # Threading Setup
         self.data_queue = queue.Queue()
         self.profile_update_flag = False  
+
+        # Closing App/Termination
+        self.stop_event = threading.Event()
+        self.protocol("WM_DELETE_WINDOW", self.on_closing)
         
         self.sensor_thread = threading.Thread(target=self.sensor_loop, daemon=True)
         self.sensor_thread.start()
@@ -121,7 +151,7 @@ class MotionTrackerPro(ctk.CTk):
         self.status_label.pack(pady=5)
 
         # Graph Setup
-        self.fig, self.ax = plt.subplots(figsize=(5, 2.5), facecolor='#242424')
+        self.fig, self.ax = plt.subplots(figsize=(4, 2.2), facecolor='#242424')
         self.ax.set_facecolor('#242424')
         self.ax.tick_params(colors='gray')
         self.ax.spines['bottom'].set_color('gray')
@@ -132,7 +162,6 @@ class MotionTrackerPro(ctk.CTk):
         self.max_window = 250
         self.x_data = np.arange(0, self.max_window)
         self.y_data = np.zeros(self.max_window)
-        
 
         self.line, = self.ax.plot(self.x_data, self.y_data, color='#1DB954', linewidth=2)
         
@@ -151,6 +180,10 @@ class MotionTrackerPro(ctk.CTk):
 
         self.calorie_label = ctk.CTkLabel(self.tab_tracker, text="Calories: 0.00", font=("Arial", 18, "bold"), text_color="#FF5722")
         self.calorie_label.pack(pady=5)
+
+        # Pause/Resume Button
+        self.pause_btn = ctk.CTkButton(self.tab_tracker, text="Pause Tracking", command=self.toggle_pause, width=200, fg_color="#F44336", hover_color="#D32F2F")
+        self.pause_btn.pack(pady=15)
 
     def setup_builder_tab(self):
         self.builder_sequence = []
@@ -181,14 +214,33 @@ class MotionTrackerPro(ctk.CTk):
         self.b_status_label = ctk.CTkLabel(self.tab_builder, text="", text_color="gray")
         self.b_status_label.pack(pady=5)
 
-    def on_tab_change(self):
-        current_tab = self.tabview.get()
-        if current_tab == "Live Tracker":
+    # Navigation & Control Logic
+    def select_frame_by_name(self, name):
+        self.tracker_btn.configure(fg_color=("#1DB954") if name == "tracker" else "transparent")
+        self.builder_btn.configure(fg_color=("#1DB954") if name == "builder" else "transparent")
+
+        if name == "tracker":
+            self.tab_builder.grid_forget()
+            self.tab_tracker.grid(row=0, column=0, sticky="nsew")
             self.is_paused = False
+            self.profile_update_flag = True 
+            self.status_label.configure(text="Resuming...")
+            self.pause_btn.configure(text="Pause Tracking", fg_color="#F44336", hover_color="#D32F2F")
+        else:
+            self.tab_tracker.grid_forget()
+            self.tab_builder.grid(row=0, column=0, sticky="nsew")
+            self.is_paused = True
+
+    def toggle_pause(self):
+        if self.is_paused:
+            self.is_paused = False
+            self.pause_btn.configure(text="Pause Tracking", fg_color="#F44336", hover_color="#D32F2F")
             self.profile_update_flag = True 
             self.status_label.configure(text="Resuming...")
         else:
             self.is_paused = True
+            self.pause_btn.configure(text="Resume Tracking", fg_color="#1DB954", hover_color="#1AA34A")
+            self.status_label.configure(text="Paused")
 
     def on_mode_change(self, mode):
         self.tracking_mode = mode
@@ -258,19 +310,29 @@ class MotionTrackerPro(ctk.CTk):
         self.display_box.insert("end", "Current Sequence:\n------------------\n")
         self.display_box.configure(state="disabled")
 
+
+    
+    # Handle Termination and Closing
+    def on_closing(self):
+        self.stop_event.set()
+        plt.close(self.fig)            
+        self.destroy()  
+
     def sensor_loop(self):
         window_size = EXERCISE_PROFILES[self.active_exercise]["window"]
         min_amp = EXERCISE_PROFILES[self.active_exercise]["amplitude"]
         history = collections.deque(maxlen=window_size)
-        
+
         in_rep_motion = False
         rep_start_time = 0.0
-        graph_update_throttle = 0 # Prevents GUI lag from rapid plotting
+        last_rep_time = 0.0  # <-- Fixes UnboundLocalError
+
+        smoothed_mag = 9.8
+        alpha = 0.5
 
         try:
-            for data in parse_mpu6050(PORT, BAUDRATE):
+            for data in parse_mpu6050(PORT, BAUDRATE, self.stop_event):
                 if self.is_paused:
-                    time.sleep(0.1)
                     continue
 
                 if self.profile_update_flag:
@@ -280,116 +342,136 @@ class MotionTrackerPro(ctk.CTk):
                     in_rep_motion = False
                     self.profile_update_flag = False
                     self.data_queue.put({"type": "status", "value": "Re-calibrating..."})
-                    
                     self.data_queue.put({"type": "resize_graph", "value": window_size})
-                    continue 
-
-                x, y, z = data["accel"]["x"], data["accel"]["y"], data["accel"]["z"]
-                magnitude = (x**2 + y**2 + z**2)**0.5
-                history.append(magnitude)
-                
-                # Send graph data to UI at a controlled rate 
-                graph_update_throttle += 1
-                if graph_update_throttle % 3 == 0 and len(history) > 5:
-                    self.data_queue.put({"type": "graph", "value": list(history)})
-                
-                if len(history) < window_size:
-                    self.data_queue.put({"type": "status", "value": f"Calibrating: {len(history)}/{window_size}"})
                     continue
-                
-                if len(history) == window_size and not in_rep_motion:
+
+                # Calculate & smooth 3D magnitude
+                x, y, z = data["accel"]["x"], data["accel"]["y"], data["accel"]["z"]
+                raw_mag = (x**2 + y**2 + z**2)**0.5
+                smoothed_mag = (alpha * raw_mag) + ((1 - alpha) * smoothed_mag)
+                history.append(smoothed_mag)
+
+                # Send every frame to the graph
+                if len(history) > 5:
+                    self.data_queue.put({"type": "graph", "value": list(history)})
+
+                # Only need 20 samples (~0.6 sec) to establish gravity baseline
+                if len(history) < 20:
+                    self.data_queue.put({"type": "status", "value": f"Calibrating: {len(history)}/20"})
+                    continue
+
+                if not in_rep_motion:
+                    self.data_queue.put({"type": "status", "value": "Ready"})
+
+                # Median ignores outlier spikes
+                baseline = float(np.median(history))
+                dynamic_upper = baseline + min_amp
+                dynamic_lower = baseline - (min_amp * 0.3)
+
+                if not in_rep_motion and smoothed_mag > dynamic_upper:
+                    in_rep_motion = True
+                    rep_start_time = time.time()
+                    self.data_queue.put({"type": "status", "value": "Active..."})
+
+                elif in_rep_motion and smoothed_mag < dynamic_lower:
+                    now = time.time()
+                    rep_duration = now - rep_start_time
+                    in_rep_motion = False
+
+                    cooldown = EXERCISE_PROFILES[self.active_exercise]["cooldown"]
+                    if (now - last_rep_time) < cooldown:
+                        self.data_queue.put({"type": "status", "value": "Ready"})
+                        continue
+
+                    last_rep_time = now
+                    self.session_rep_count += 1
+
+                    move_type = EXERCISE_PROFILES[self.active_exercise]["type"]
+                    met_value = EXERCISE_PROFILES[self.active_exercise]["met"]
+
+                    rep_calories = met_value * USER_WEIGHT_KG * (rep_duration / 3600.0)
+                    self.total_calories += rep_calories
+
+                    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                    log_plan_name = "Freestyle" if self.tracking_mode == "Freestyle" else self.current_plan_name
+                    with open(self.log_file, mode='a', newline='') as f:
+                        csv.writer(f).writerow([timestamp, log_plan_name, self.active_exercise, move_type, round(rep_duration, 2), round(rep_calories, 4), round(self.total_calories, 2)])
+
+                    if self.tracking_mode == "Freestyle":
+                        self.data_queue.put({"type": "rep", "value": f"{self.session_rep_count}"})
+                    else:
+                        self.data_queue.put({"type": "rep", "value": f"{self.session_rep_count} / {self.target_reps}"})
+
+                    self.data_queue.put({"type": "duration", "value": f"Last {move_type}: {rep_duration:.2f} sec"})
+                    self.data_queue.put({"type": "calories", "value": f"Calories: {self.total_calories:.2f}"})
                     self.data_queue.put({"type": "status", "value": "Ready!"})
 
-                local_max, local_min = max(history), min(history)
-                amplitude = local_max - local_min
+                    if self.tracking_mode == "Workout Plan" and self.session_rep_count >= self.target_reps:
+                        self.current_step_index += 1
+                        plan_sequence = self.workout_plans[self.current_plan_name]
 
-                if amplitude > min_amp:
-                    dynamic_upper = local_min + (amplitude * 0.75)
-                    dynamic_lower = local_min + (amplitude * 0.25)
+                        if self.current_step_index < len(plan_sequence):
+                            self.active_exercise = plan_sequence[self.current_step_index]["exercise"]
+                            self.target_reps = plan_sequence[self.current_step_index]["target"]
+                            self.session_rep_count = 0
+                            self.profile_update_flag = True
 
-                    if not in_rep_motion and magnitude > dynamic_upper:
-                        in_rep_motion = True
-                        rep_start_time = time.time()
-                        self.data_queue.put({"type": "status", "value": "Active..."})
-
-                    elif in_rep_motion and magnitude < dynamic_lower:
-                        in_rep_motion = False
-                        self.session_rep_count += 1
-                        rep_duration = time.time() - rep_start_time
-                        
-                        move_type = EXERCISE_PROFILES[self.active_exercise]["type"]
-                        met_value = EXERCISE_PROFILES[self.active_exercise]["met"]
-                        
-                        rep_calories = met_value * USER_WEIGHT_KG * (rep_duration / 3600.0)
-                        self.total_calories += rep_calories
-                        
-                        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                        log_plan_name = "Freestyle" if self.tracking_mode == "Freestyle" else self.current_plan_name
-                        with open(self.log_file, mode='a', newline='') as f:
-                            csv.writer(f).writerow([timestamp, log_plan_name, self.active_exercise, move_type, round(rep_duration, 2), round(rep_calories, 4), round(self.total_calories, 2)])
-
-                        if self.tracking_mode == "Freestyle":
-                            self.data_queue.put({"type": "rep", "value": f"{self.session_rep_count}"})
+                            self.data_queue.put({"type": "exercise_label", "value": f"Current: {self.active_exercise}"})
+                            self.data_queue.put({"type": "rep", "value": f"0 / {self.target_reps}"})
+                            self.data_queue.put({"type": "status", "value": "Set Complete! Switching..."})
                         else:
-                            self.data_queue.put({"type": "rep", "value": f"{self.session_rep_count} / {self.target_reps}"})
-                            
-                        self.data_queue.put({"type": "duration", "value": f"Last {move_type}: {rep_duration:.2f} sec"})
-                        self.data_queue.put({"type": "calories", "value": f"Calories: {self.total_calories:.2f}"})
-                        self.data_queue.put({"type": "status", "value": "Ready!"})
-
-                        if self.tracking_mode == "Workout Plan" and self.session_rep_count >= self.target_reps:
-                            self.current_step_index += 1
-                            plan_sequence = self.workout_plans[self.current_plan_name]
-                            
-                            if self.current_step_index < len(plan_sequence):
-                                self.active_exercise = plan_sequence[self.current_step_index]["exercise"]
-                                self.target_reps = plan_sequence[self.current_step_index]["target"]
-                                self.session_rep_count = 0
-                                self.profile_update_flag = True
-                                
-                                self.data_queue.put({"type": "exercise_label", "value": f"Current: {self.active_exercise}"})
-                                self.data_queue.put({"type": "rep", "value": f"0 / {self.target_reps}"})
-                                self.data_queue.put({"type": "status", "value": "Set Complete! Switching..."})
-                            else:
-                                self.data_queue.put({"type": "status", "value": "Workout Complete!"})
-                                self.data_queue.put({"type": "exercise_label", "value": "Done. Select a new plan."})
+                            self.data_queue.put({"type": "status", "value": "Workout Complete!"})
+                            self.data_queue.put({"type": "exercise_label", "value": "Done. Select a new plan."})
 
         except Exception as e:
-            self.data_queue.put({"type": "status", "value": "Disconnected/Error"})
+            print(f"SENSOR LOOP ERROR: {e}")
+            self.data_queue.put({"type": "status", "value": f"Error: {e}"})
 
     def check_queue(self):
-        while not self.data_queue.empty():
-            msg = self.data_queue.get()
-            if msg["type"] == "status":
-                self.status_label.configure(text=msg["value"])
-            elif msg["type"] == "rep":
-                self.rep_label.configure(text=str(msg["value"]))
-            elif msg["type"] == "duration":
-                self.duration_label.configure(text=msg["value"])
-            elif msg["type"] == "calories":
-                self.calorie_label.configure(text=msg["value"])
-            elif msg["type"] == "exercise_label":
-                self.exercise_label.configure(text=msg["value"])
-            
-            # Matplotlib GUI Updates
-            elif msg["type"] == "resize_graph":
-                new_window = msg["value"]
-                self.max_window = new_window
-                self.ax.set_xlim(0, new_window)
-                self.x_data = np.arange(0, new_window)
-                self.canvas.draw_idle()
-                
-            elif msg["type"] == "graph":
-                history_list = msg["value"]
-                padded_y = np.pad(history_list, (self.max_window - len(history_list), 0), 'constant', constant_values=0)
-                
-                # Prevent crashing if array shapes mismatch momentarily during a mode switch
+        try:
+            latest_graph = None
+
+            while not self.data_queue.empty():
+                msg = self.data_queue.get()
+                if msg["type"] == "status":
+                    self.status_label.configure(text=msg["value"])
+                elif msg["type"] == "rep":
+                    self.rep_label.configure(text=str(msg["value"]))
+                elif msg["type"] == "duration":
+                    self.duration_label.configure(text=msg["value"])
+                elif msg["type"] == "calories":
+                    self.calorie_label.configure(text=msg["value"])
+                elif msg["type"] == "exercise_label":
+                    self.exercise_label.configure(text=msg["value"])
+                elif msg["type"] == "resize_graph":
+                    new_window = msg["value"]
+                    self.max_window = new_window
+                    self.ax.set_xlim(0, new_window)
+                    self.x_data = np.arange(0, new_window)
+                    self.y_data = np.zeros(new_window)
+                    self.line.set_data(self.x_data, self.y_data)
+                    latest_graph = None  # Discard stale pre-switch graph data
+                    self.canvas.draw_idle()
+                elif msg["type"] == "graph":
+                    latest_graph = msg["value"]
+
+            # Only draw the most recent graph frame to prevent UI lag
+            if latest_graph is not None:
+                # Trim if longer than max_window so np.pad never gets a negative value
+                trimmed = latest_graph[-self.max_window:]
+                pad_len = self.max_window - len(trimmed)
+                padded_y = np.pad(trimmed, (pad_len, 0), 'constant', constant_values=0)
+
                 if len(padded_y) == len(self.x_data):
                     self.line.set_ydata(padded_y)
                     self.canvas.draw_idle()
+        except Exception as e:
+            print(f"GUI update error: {e}")
+        finally:
+            if not self.stop_event.is_set():
+                self.after(50, self.check_queue)
 
-        self.after(50, self.check_queue)
 
 if __name__ == "__main__":
-    app = MotionTrackerPro()
+    app = ArduinoRepCounter()
     app.mainloop()

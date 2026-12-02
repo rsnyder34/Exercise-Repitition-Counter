@@ -70,5 +70,15 @@
             "exercise": "Walking",
             "target": 2500
         }
+    ],
+    "simple": [
+        {
+            "exercise": "Bicep Curls (Standard)",
+            "target": 10
+        },
+        {
+            "exercise": "Kettlebell Swings (Explosive)",
+            "target": 5
+        }
     ]
 }
