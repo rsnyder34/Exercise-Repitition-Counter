@@ -618,3 +618,104 @@ Timestamp,Exercise,Type,Duration (sec),Calories Burned,Session Total Calories
 2026-12-01 17:03:29,Freestyle,Bicep Curls (Standard),Rep,0.05,0.0025,0.69
 2026-12-01 17:03:32,Freestyle,Bicep Curls (Standard),Rep,3.56,0.1928,0.89
 2026-12-01 17:03:36,Freestyle,Bicep Curls (Standard),Rep,2.71,0.1467,1.03
+2026-12-01 20:18:06,Freestyle,Bicep Curls (Standard),Rep,0.48,0.026,0.03
+2026-12-01 20:19:53,Freestyle,Bicep Curls (Standard),Rep,0.65,0.0354,0.04
+2026-12-01 20:21:15,Freestyle,Bicep Curls (Standard),Rep,0.27,0.0145,0.01
+2026-12-01 20:21:16,Freestyle,Bicep Curls (Standard),Rep,0.5,0.027,0.04
+2026-12-01 20:21:17,Freestyle,Bicep Curls (Standard),Rep,0.09,0.0047,0.05
+2026-12-01 20:21:18,Freestyle,Bicep Curls (Standard),Rep,0.5,0.0271,0.07
+2026-12-01 20:21:19,Freestyle,Bicep Curls (Standard),Rep,0.09,0.0049,0.08
+2026-12-01 20:21:20,Freestyle,Bicep Curls (Standard),Rep,0.2,0.0107,0.09
+2026-12-01 20:21:22,Freestyle,Bicep Curls (Standard),Rep,0.18,0.0096,0.1
+2026-12-01 20:21:23,Freestyle,Bicep Curls (Standard),Rep,0.19,0.0102,0.11
+2026-12-01 20:22:15,Freestyle,Bicep Curls (Standard),Rep,0.41,0.022,0.02
+2026-12-01 20:22:17,Freestyle,Bicep Curls (Standard),Rep,0.18,0.0095,0.03
+2026-12-01 20:22:20,Freestyle,Bicep Curls (Standard),Rep,0.83,0.0447,0.08
+2026-12-01 20:22:22,Freestyle,Bicep Curls (Standard),Rep,0.45,0.0244,0.1
+2026-12-01 20:22:23,Freestyle,Bicep Curls (Standard),Rep,0.69,0.0376,0.14
+2026-12-01 20:22:25,Freestyle,Bicep Curls (Standard),Rep,0.95,0.0516,0.19
+2026-12-01 20:22:26,Freestyle,Bicep Curls (Standard),Rep,0.45,0.0243,0.21
+2026-12-01 20:22:27,Freestyle,Bicep Curls (Standard),Rep,0.55,0.0297,0.24
+2026-12-01 20:22:28,Freestyle,Bicep Curls (Standard),Rep,0.08,0.0044,0.25
+2026-12-01 20:22:29,Freestyle,Bicep Curls (Standard),Rep,0.43,0.0232,0.27
+2026-12-01 20:41:29,Freestyle,Bicep Curls (Standard),Rep,0.18,0.0096,0.01
+2026-12-01 20:41:30,Freestyle,Bicep Curls (Standard),Rep,0.57,0.0311,0.04
+2026-12-01 20:41:32,Freestyle,Bicep Curls (Standard),Rep,0.96,0.0522,0.09
+2026-12-01 20:41:34,Freestyle,Bicep Curls (Standard),Rep,0.53,0.0286,0.12
+2026-12-01 20:41:36,Freestyle,Bicep Curls (Standard),Rep,0.83,0.0449,0.17
+2026-12-01 20:41:38,Freestyle,Bicep Curls (Standard),Rep,0.76,0.041,0.21
+2026-12-01 20:42:01,Freestyle,Walking (Waist/Pocket),Step,0.12,0.0077,0.22
+2026-12-01 20:42:04,Freestyle,Walking (Waist/Pocket),Step,0.73,0.0459,0.26
+2026-12-01 20:42:07,Freestyle,Walking (Waist/Pocket),Step,0.35,0.022,0.28
+2026-12-01 20:44:00,Freestyle,Bicep Curls (Standard),Rep,0.3,0.0164,0.02
+2026-12-01 20:44:03,Freestyle,Bicep Curls (Standard),Rep,0.44,0.0237,0.04
+2026-12-01 20:44:05,Freestyle,Bicep Curls (Standard),Rep,0.94,0.0509,0.09
+2026-12-01 20:44:07,Freestyle,Bicep Curls (Standard),Rep,0.26,0.0143,0.11
+2026-12-01 20:44:09,Freestyle,Bicep Curls (Standard),Rep,0.47,0.0256,0.13
+2026-12-01 20:45:52,Freestyle,Walking (Wrist/Arm),Step,0.58,0.0366,0.04
+2026-12-01 20:45:54,Freestyle,Walking (Wrist/Arm),Step,0.79,0.05,0.09
+2026-12-01 20:45:55,Freestyle,Walking (Wrist/Arm),Step,0.44,0.0276,0.11
+2026-12-01 20:45:55,Freestyle,Walking (Wrist/Arm),Step,0.22,0.0136,0.13
+2026-12-01 20:45:56,Freestyle,Walking (Wrist/Arm),Step,0.26,0.0167,0.14
+2026-12-01 20:45:57,Freestyle,Walking (Wrist/Arm),Step,0.22,0.014,0.16
+2026-12-01 20:46:00,Freestyle,Walking (Wrist/Arm),Step,0.48,0.0301,0.19
+2026-12-01 20:46:01,Freestyle,Walking (Wrist/Arm),Step,0.21,0.0131,0.2
+2026-12-01 20:46:03,Freestyle,Walking (Wrist/Arm),Step,0.91,0.0574,0.26
+2026-12-01 20:46:03,Freestyle,Walking (Wrist/Arm),Step,0.31,0.0194,0.28
+2026-12-01 20:46:04,Freestyle,Walking (Wrist/Arm),Step,0.21,0.0133,0.29
+2026-12-01 20:46:04,Freestyle,Walking (Wrist/Arm),Step,0.27,0.0171,0.31
+2026-12-01 20:46:05,Freestyle,Walking (Wrist/Arm),Step,0.31,0.0198,0.33
+2026-12-01 20:46:05,Freestyle,Walking (Wrist/Arm),Step,0.39,0.0249,0.35
+2026-12-01 20:46:06,Freestyle,Walking (Wrist/Arm),Step,0.18,0.0115,0.37
+2026-12-01 20:46:07,Freestyle,Walking (Wrist/Arm),Step,0.09,0.0055,0.37
+2026-12-01 20:46:08,Freestyle,Walking (Wrist/Arm),Step,0.44,0.028,0.4
+2026-12-01 20:46:08,Freestyle,Walking (Wrist/Arm),Step,0.14,0.0091,0.41
+2026-12-01 20:46:09,Freestyle,Walking (Wrist/Arm),Step,0.14,0.009,0.42
+2026-12-01 20:46:09,Freestyle,Walking (Wrist/Arm),Step,0.22,0.0137,0.43
+2026-12-01 20:46:10,Freestyle,Walking (Wrist/Arm),Step,0.16,0.0104,0.44
+2026-12-01 20:46:11,Freestyle,Walking (Wrist/Arm),Step,0.32,0.02,0.46
+2026-12-01 20:46:14,Freestyle,Walking (Wrist/Arm),Step,0.34,0.0214,0.48
+2026-12-01 20:46:15,Freestyle,Walking (Wrist/Arm),Step,0.27,0.0171,0.5
+2026-12-01 20:46:16,Freestyle,Walking (Wrist/Arm),Step,0.13,0.0083,0.51
+2026-12-01 20:46:17,Freestyle,Walking (Wrist/Arm),Step,0.65,0.0408,0.55
+2026-12-01 20:46:18,Freestyle,Walking (Wrist/Arm),Step,0.21,0.0133,0.56
+2026-12-01 20:46:19,Freestyle,Walking (Wrist/Arm),Step,0.28,0.0174,0.58
+2026-12-01 20:46:19,Freestyle,Walking (Wrist/Arm),Step,0.12,0.0078,0.59
+2026-12-01 20:46:20,Freestyle,Walking (Wrist/Arm),Step,0.73,0.0461,0.63
+2026-12-01 20:46:21,Freestyle,Walking (Wrist/Arm),Step,0.08,0.0052,0.64
+2026-12-01 20:53:17,Freestyle,Bicep Curls (Standard),Rep,0.31,0.0169,0.02
+2026-12-01 20:53:19,Freestyle,Bicep Curls (Standard),Rep,0.42,0.0229,0.04
+2026-12-01 20:53:21,Freestyle,Bicep Curls (Standard),Rep,0.32,0.0176,0.06
+2026-12-01 20:53:22,Freestyle,Bicep Curls (Standard),Rep,0.73,0.0393,0.1
+2026-12-01 20:53:23,Freestyle,Bicep Curls (Standard),Rep,0.18,0.0095,0.11
+2026-12-01 20:53:26,Freestyle,Bicep Curls (Standard),Rep,0.45,0.0245,0.13
+2026-12-01 20:53:28,Freestyle,Bicep Curls (Standard),Rep,0.46,0.0247,0.16
+2026-12-01 20:53:30,Freestyle,Bicep Curls (Standard),Rep,0.44,0.0241,0.18
+2026-12-01 21:04:04,Freestyle,Lateral Raises (Dumbbells),Rep,0.08,0.0051,0.01
+2026-12-01 21:04:06,Freestyle,Lateral Raises (Dumbbells),Rep,0.45,0.0287,0.03
+2026-12-01 21:04:07,Freestyle,Lateral Raises (Dumbbells),Rep,0.23,0.0142,0.05
+2026-12-01 21:04:10,Freestyle,Lateral Raises (Dumbbells),Rep,0.37,0.0233,0.07
+2026-12-01 21:04:13,Freestyle,Lateral Raises (Dumbbells),Rep,0.77,0.0486,0.12
+2026-12-01 21:04:15,Freestyle,Lateral Raises (Dumbbells),Rep,0.59,0.0373,0.16
+2026-12-01 21:11:14,example,Bicep Curls (Standard),Rep,0.13,0.0071,0.01
+2026-12-01 21:11:14,example,Bicep Curls (Standard),Rep,0.36,0.0198,0.03
+2026-12-01 21:11:16,example,Bicep Curls (Standard),Rep,0.25,0.0136,0.04
+2026-12-01 21:11:17,example,Bicep Curls (Standard),Rep,0.37,0.0198,0.06
+2026-12-01 21:11:18,example,Bicep Curls (Standard),Rep,0.31,0.0168,0.08
+2026-12-01 21:11:19,example,Bicep Curls (Standard),Rep,0.24,0.0131,0.09
+2026-12-01 21:11:21,example,Bicep Curls (Standard),Rep,0.49,0.0263,0.12
+2026-12-01 21:11:23,example,Bicep Curls (Standard),Rep,0.41,0.0223,0.14
+2026-12-01 21:11:25,example,Bicep Curls (Standard),Rep,1.15,0.062,0.2
+2026-12-01 21:11:26,example,Bicep Curls (Standard),Rep,0.41,0.0221,0.22
+2026-12-01 21:11:30,example,Lateral Raises (Dumbbells),Rep,1.05,0.0661,0.29
+2026-12-01 21:11:32,example,Lateral Raises (Dumbbells),Rep,1.11,0.0704,0.36
+2026-12-01 21:11:33,example,Lateral Raises (Dumbbells),Rep,1.2,0.0759,0.44
+2026-12-01 21:11:35,example,Lateral Raises (Dumbbells),Rep,0.41,0.0258,0.46
+2026-12-01 21:11:37,example,Lateral Raises (Dumbbells),Rep,0.4,0.0252,0.49
+2026-12-01 21:11:39,example,Lateral Raises (Dumbbells),Rep,0.37,0.0232,0.51
+2026-12-01 21:11:40,example,Lateral Raises (Dumbbells),Rep,0.35,0.0222,0.53
+2026-12-01 21:11:42,example,Lateral Raises (Dumbbells),Rep,0.36,0.0225,0.55
+2026-12-01 21:11:43,example,Lateral Raises (Dumbbells),Rep,0.36,0.0225,0.58
+2026-12-01 21:11:45,example,Lateral Raises (Dumbbells),Rep,0.59,0.0372,0.61
+2026-12-01 21:11:46,example,Lateral Raises (Dumbbells),Rep,0.36,0.0227,0.64
+2026-12-01 21:11:48,example,Lateral Raises (Dumbbells),Rep,0.41,0.026,0.66
