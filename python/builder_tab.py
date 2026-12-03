@@ -36,7 +36,7 @@ class PlanBuilderTab(ctk.CTkFrame):
         self.exercise_dropdown = ctk.CTkOptionMenu(self, values=list(EXERCISE_PROFILES.keys()), width=320)
         self.exercise_dropdown.pack(pady=6)
 
-        self.target_entry = ctk.CTkEntry(self, placeholder_text="Target Reps/Steps", width=320)
+        self.target_entry = ctk.CTkEntry(self, placeholder_text="Target Reps", width=320)
         self.target_entry.pack(pady=6)
 
         btn_frame = ctk.CTkFrame(self, fg_color="transparent")
@@ -65,7 +65,7 @@ class PlanBuilderTab(ctk.CTkFrame):
         self.display_box.delete("1.0", "end")
         self.display_box.insert("end", "Current Sequence:\n------------------\n")
         for i, step in enumerate(self.builder_sequence, start=1):
-            self.display_box.insert("end", f"[{i}] {step['exercise']} - {step['target']} Reps/Steps\n")
+            self.display_box.insert("end", f"[{i}] {step['exercise']} - {step['target']}\n")
         self.display_box.configure(state="disabled")
 
     def refresh_dropdown(self):
