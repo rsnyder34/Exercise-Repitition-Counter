@@ -10,6 +10,5 @@ EXERCISE_PROFILES = {
     "Lateral Raises": {"window": 90, "amplitude": 1.4, "type": "Rep", "met": 3.5, "cooldown": 1.1},
     "Squats": {"window": 120, "amplitude": 1.2, "type": "Rep", "met": 6.0, "cooldown": 0.9},
     "Kettlebell Swings": {"window": 75, "amplitude": 3.0, "type": "Rep", "met": 8.0, "cooldown": 0.6},
-    "Push-ups": {"window": 100, "amplitude": 1.2, "type": "Rep", "met": 3.8, "cooldown": 0.8},
     "Walking": {"window": 60, "amplitude": 0.75, "type": "Step", "met": 3.5, "cooldown": 0.45},
-}
+}   

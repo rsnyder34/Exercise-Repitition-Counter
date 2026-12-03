@@ -26,7 +26,7 @@ def parse_mpu6050(port, baudrate, stop_event=None):
                 continue  # Timeout hit, no data yet
 
             line = raw_line.decode("utf-8", errors="ignore").strip()
-            print("RAW:", line)  # <-- Add this line here
+            print("RAW:", line)  
             match = ACCEL_REGEX.search(line)
             if match:
                 yield {

@@ -6,13 +6,23 @@ An embedded hardware-software system that tracks and counts physical exercise re
 
 ## Features
 - **Dual Tracking Modes:**
-  - **Freestyle Mode:** Switch between 6 tuned exercise profiles (Bicep Curls, Lateral Raises, Squats, Kettlebell Swings, Push-ups, Walking) on the fly.
+  - **Freestyle Mode:** Switch between 5 tuned exercise profiles (Bicep Curls, Lateral Raises, Squats, Kettlebell Swings, Walking) on the fly.
   - **Workout Plan Mode:** Run custom multi-exercise circuits from `saved_plans.json` with automatic set-to-set progression and completion alerts.
 - **Real-Time Signal Processing:** Background-threaded serial reader using Exponential Moving Average (EMA) smoothing, rolling median baselines, and per-exercise cooldown filtering to prevent double-counting.
 - **Live Waveform & Raw Data:** Embedded `matplotlib` graph displaying 3D acceleration magnitude with dynamic window resizing, plus a collapsible sidebar feed for raw X/Y/Z accelerometer values.
 - **Built-in Plan Builder:** Create, edit, delete, and reorder steps in custom workout routines directly inside the app with instant JSON persistence.
 - **Workout Summary & CSV Logging:** Click **Finish Workout** (or complete a plan) to view a per-exercise breakdown of total reps/steps, active time, and estimated calories burned (MET-based). Every rep is also logged to `workout_log.csv`.
 - **Pause & Resume Control:** Manual pause/resume toggle and automatic pausing when switching to the Plan Builder tab.
+
+### Supported Exercise Profiles
+
+| Exercise | Unit | MET Value | Rolling Window | Amplitude Threshold | Cooldown |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **Bicep Curls** | Rep | `3.0` | `90` samples | `1.50` | `0.70 s` |
+| **Lateral Raises** | Rep | `3.5` | `90` samples | `1.40` | `1.10 s` |
+| **Squats** | Rep | `6.0` | `120` samples | `1.20` | `0.90 s` |
+| **Kettlebell Swings** | Rep | `8.0` | `75` samples | `3.00` | `0.60 s` |
+| **Walking** | Step | `3.5` | `60` samples | `0.75` | `0.45 s` |
 
 ---
 
@@ -26,19 +36,19 @@ An embedded hardware-software system that tracks and counts physical exercise re
 
 ## Hardware Setup & Wiring
 
+All components connect directly to the Arduino Uno using jumper wires (no breadboard or external resistors).
+
 | Component | Component Pin | Arduino Uno Pin | Signal / Purpose | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| **MPU-6050** | `VCC` | `5V` | Power | Shared `5V` rail via breadboard |
-| **MPU-6050** | `GND` | `GND` | Ground | Common ground rail |
+| **MPU-6050** | `VCC` | `5V` (or `3.3V`) | Power | Direct jumper connection |
+| **MPU-6050** | `GND` | `GND` | Ground | Dedicated `GND` pin on Uno |
 | **MPU-6050** | `SDA` | `A4` | I2C Data | Hardware I2C bus |
 | **MPU-6050** | `SCL` | `A5` | I2C Clock | Hardware I2C bus |
-| **HC-05** | `VCC` | `5V` | Power | Shared `5V` rail via breadboard |
-| **HC-05** | `GND` | `GND` | Ground | Common ground rail |
-| **HC-05** | `TXD` | `D10` | Serial TX → Uno RX | Direct connection (3.3V logic) |
-| **HC-05** | `RXD` | `D11` | Uno TX → Serial RX | Via **1kΩ / 2kΩ voltage divider** to `GND` (~3.3V) |
+| **HC-05** | `VCC` | `5V` | Power | Direct jumper connection (`5V` / ICSP `5V` pin) |
+| **HC-05** | `GND` | `GND` | Ground | Dedicated `GND` pin on Uno |
+| **HC-05** | `TXD` | `D10` | Serial TX → Uno RX | Direct connection |
+| **HC-05** | `RXD` | `D11` | Uno TX → Serial RX | Direct connection |
 | **Battery Pack** | `Barrel Plug` | `DC Barrel Jack` | External Power | Plugs into the black DC jack (7–12V regulated) |
-
-> **Note:** The HC-05 `RXD` pin uses 3.3V logic. Route Arduino `D11` through a `1kΩ` resistor to `RXD` and a `2kΩ` resistor from `RXD` to `GND` to step down the 5V signal.
 
 ---
 
@@ -62,12 +72,12 @@ An embedded hardware-software system that tracks and counts physical exercise re
 ## Getting Started
 
 ### Prerequisites
-- **Hardware:** Arduino Uno, MPU-6050 IMU, HC-05 Bluetooth module, 1kΩ & 2kΩ resistors, breadboard/jumper wires, and a 7–12V battery pack (or USB cable for bench testing)
+- **Hardware:** Arduino Uno, MPU-6050 IMU, HC-05 Bluetooth module, jumper wires, and a 7–12V battery pack (or USB cable for bench testing)
 - **Software:** [Python 3.9+](https://www.python.org/downloads/) and [Arduino IDE](https://www.arduino.cc/en/software)
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/rsnyder34/Exercise-Repitition-Counter.git
+git clone [https://github.com/rsnyder34/Exercise-Repitition-Counter.git](https://github.com/rsnyder34/Exercise-Repitition-Counter.git)
 cd Exercise-Repitition-Counter
 ```
 

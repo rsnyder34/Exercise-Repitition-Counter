@@ -1,12 +1,16 @@
 {
-    "example": [
+    "My Plan": [
         {
-            "exercise": "Bicep Curls (Standard)",
-            "target": 10
+            "exercise": "Bicep Curls",
+            "target": 12
         },
         {
-            "exercise": "Lateral Raises (Dumbbells)",
+            "exercise": "Lateral Raises",
             "target": 12
+        },
+        {
+            "exercise": "Kettlebell Swings",
+            "target": 15
         }
     ]
 }

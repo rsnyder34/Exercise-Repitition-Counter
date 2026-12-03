@@ -8,9 +8,9 @@ from config import PLANS_FILE, LOG_FILE
 def load_or_create_plans():
     if not os.path.exists(PLANS_FILE):
         default_plans = {
-            "Grappling Conditioning Circuit": [
-                {"exercise": "Kettlebell Swings (Explosive)", "target": 25},
-                {"exercise": "Push-ups (Bodyweight)", "target": 25},
+            "Conditioning Circuit": [
+                {"exercise": "Kettlebell Swings", "target": 25},
+                {"exercise": "Push-ups", "target": 25},
             ]
         }
         save_plans(default_plans)

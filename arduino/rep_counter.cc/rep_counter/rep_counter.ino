@@ -30,7 +30,7 @@ void loop() {
   sensors_event_t a, g, temp;
   mpu.getEvent(&a, &g, &temp);
  
-  // Compact format: "A:x,y,z" (~20 bytes instead of ~115 bytes)
+  // Compact format: "A:x,y,z" 
   BTSerial.print("A:");
   BTSerial.print(a.acceleration.x, 2);
   BTSerial.print(",");

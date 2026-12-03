@@ -26,7 +26,7 @@ class ArduinoRepCounter(ctk.CTk):
         self.workout_plans = load_or_create_plans()
         self.current_plan_name = list(self.workout_plans.keys())[0] if self.workout_plans else ""
         self.current_step_index = 0
-        self.active_exercise = "Bicep Curls (Standard)"
+        self.active_exercise = "Bicep Curls"
         self.target_reps = 0
         self.tracking_mode = "Freestyle"
         self.is_paused = False
