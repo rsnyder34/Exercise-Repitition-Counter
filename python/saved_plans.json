@@ -1,0 +1,16 @@
+{
+    "My Plan": [
+        {
+            "exercise": "Bicep Curls",
+            "target": 12
+        },
+        {
+            "exercise": "Lateral Raises",
+            "target": 12
+        },
+        {
+            "exercise": "Kettlebell Swings",
+            "target": 15
+        }
+    ]
+}
